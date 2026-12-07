@@ -179,3 +179,37 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+/* ---------- SHARED NAVIGATION ---------- */
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const nav = document.querySelector("nav.nav");
+
+  if (!nav) return;
+
+  if (window.location.pathname.endsWith("/nav.html")) return;
+
+  try {
+    const response = await fetch("nav.html", {
+      cache: "no-cache"
+    });
+
+    if (!response.ok) return;
+
+    const html = await response.text();
+
+    const doc = new DOMParser().parseFromString(
+      html,
+      "text/html"
+    );
+
+    const sharedNav = doc.querySelector("nav.nav");
+
+    if (sharedNav) {
+      nav.innerHTML = sharedNav.innerHTML;
+    }
+
+  } catch (error) {
+    console.error("Navigation could not be loaded:", error);
+  }
+});
