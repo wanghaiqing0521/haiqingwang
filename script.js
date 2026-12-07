@@ -5,9 +5,9 @@
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   const duration = 1400;
-  const opacity = 0.30;
-  const blur = 10;
-  const width = 10;
+  const opacity = 0.20;
+  const blur = 16;
+  const width = 34.2;
 
   const cursor = document.createElement("div");
   cursor.className = "comet-cursor";
@@ -122,7 +122,7 @@
 
       const outline = left.concat(right.reverse());
 
-      m.fillStyle = "#ffff00";
+      m.fillStyle = "#000000";
       m.beginPath();
       m.moveTo(outline[0].x, outline[0].y);
 
