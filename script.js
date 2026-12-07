@@ -4,10 +4,10 @@
 (() => {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-  const duration = 1400;
-  const opacity = 0.20;
-  const blur = 16;
-  const width = 34.2;
+const duration = 1400;
+const opacity = 0.20;
+const blur = 10;
+const width = 10;
 
   const cursor = document.createElement("div");
   cursor.className = "comet-cursor";
