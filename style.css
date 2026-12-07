@@ -668,12 +668,16 @@ button,
 
 /* ---------- SOFT BLACK SHADOW CURSOR ---------- */
 
+/* ---------- SOFT BLACK SHADOW CURSOR ---------- */
+
 .comet-cursor {
   width: 6px;
   height: 6px;
   background: #000000;
   border-radius: 50%;
+
   box-shadow:
     0 0 3px rgba(0, 0, 0, 0.3),
     0 0 6px rgba(0, 0, 0, 0.15);
 }
+
