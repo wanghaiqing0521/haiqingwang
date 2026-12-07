@@ -598,86 +598,15 @@ button {
 
 /* ---------- SOFT YELLOW CURSOR ---------- */
 
-html,
-body,
-a,
-img,
-button {
-  cursor: auto !important;
-}
-
-a,
-button,
-.project-image {
-  cursor: pointer !important;
-}
-
-.comet-trail {
-  display: none !important;
-}
-
-.cursor-trail-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 999998;
-}
-
 .comet-cursor {
-  position: fixed;
   width: 6px;
   height: 6px;
-  border-radius: 50%;
   background: #ffff00;
+  border-radius: 50%;
 
   box-shadow:
     0 0 2px rgba(0, 0, 0, 0.25),
     0 0 4px #ffff00,
     0 0 8px rgba(255, 255, 0, 0.9),
     0 0 12px rgba(255, 255, 0, 0.5);
-
-  pointer-events: none;
-  z-index: 999999;
-  transform: translate(-50%, -50%);
-  visibility: hidden;
 }
-
-@media (hover: hover) and (pointer: fine) {
-
-  html.custom-cursor-active,
-  html.custom-cursor-active * {
-    cursor: none !important;
-  }
-
-  html.custom-cursor-active .comet-cursor {
-    visibility: visible;
-  }
-
-}
-
-@media (hover: none), (pointer: coarse) {
-
-  .comet-cursor,
-  .cursor-trail-canvas {
-    display: none !important;
-  }
-
-}
-
-/* ---------- SOFT BLACK SHADOW CURSOR ---------- */
-
-/* ---------- SOFT BLACK SHADOW CURSOR ---------- */
-
-.comet-cursor {
-  width: 6px;
-  height: 6px;
-  background: #000000;
-  border-radius: 50%;
-
-  box-shadow:
-    0 0 3px rgba(0, 0, 0, 0.3),
-    0 0 6px rgba(0, 0, 0, 0.15);
-}
-
