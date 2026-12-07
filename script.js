@@ -122,7 +122,7 @@ const width = 10;
 
       const outline = left.concat(right.reverse());
 
-      m.fillStyle = "#000000";
+      m.fillStyle = "#ffff00";
       m.beginPath();
       m.moveTo(outline[0].x, outline[0].y);
 
