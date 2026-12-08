@@ -4,10 +4,10 @@
 (() => {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-const duration = 1400;
-const opacity = 0.30;
-const blur = 10;
-const width = 10;
+  const duration = 1400;
+  const opacity = 0.30;
+  const blur = 10;
+  const width = 10;
 
   const cursor = document.createElement("div");
   cursor.className = "comet-cursor";
@@ -185,12 +185,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const previousButton = document.createElement("button");
   previousButton.className = "lightbox-button";
-  previousButton.innerHTML = "↑";
+  previousButton.innerHTML = "←";
   previousButton.setAttribute("aria-label", "Previous image");
 
   const nextButton = document.createElement("button");
   nextButton.className = "lightbox-button";
-  nextButton.innerHTML = "↓";
+  nextButton.innerHTML = "→";
   nextButton.setAttribute("aria-label", "Next image");
 
   const closeButton = document.createElement("button");
@@ -265,15 +265,26 @@ document.addEventListener("DOMContentLoaded", () => {
       closeLightbox();
     }
 
-    if (event.key === "ArrowUp" && currentIndex > 0) {
-      showImage(currentIndex - 1);
+    if (
+      event.key === "ArrowLeft" ||
+      event.key === "ArrowUp"
+    ) {
+      event.preventDefault();
+
+      if (currentIndex > 0) {
+        showImage(currentIndex - 1);
+      }
     }
 
     if (
-      event.key === "ArrowDown" &&
-      currentIndex < images.length - 1
+      event.key === "ArrowRight" ||
+      event.key === "ArrowDown"
     ) {
-      showImage(currentIndex + 1);
+      event.preventDefault();
+
+      if (currentIndex < images.length - 1) {
+        showImage(currentIndex + 1);
+      }
     }
   });
 });
