@@ -610,3 +610,61 @@ button {
     0 0 8px rgba(255, 255, 0, 0.9),
     0 0 12px rgba(255, 255, 0, 0.5);
 }
+
+/* ---------- LIGHTBOX LEFT RIGHT NAVIGATION ---------- */
+
+.lightbox-controls {
+  position: fixed;
+  inset: 0;
+  transform: none;
+  display: block;
+  pointer-events: none;
+}
+
+.lightbox-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+}
+
+.lightbox-button:first-child {
+  left: 24px;
+}
+
+.lightbox-button:last-child {
+  right: 24px;
+}
+
+.lightbox-button:focus:not(:focus-visible),
+.lightbox-close:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (max-width: 760px) {
+  .lightbox {
+    padding: 20px 40px;
+  }
+
+  .lightbox-image {
+    max-width: calc(100vw - 80px);
+  }
+
+  .lightbox-button {
+    width: 36px;
+    font-size: 20px;
+  }
+
+  .lightbox-button:first-child {
+    left: 2px;
+  }
+
+  .lightbox-button:last-child {
+    right: 2px;
+  }
+}
