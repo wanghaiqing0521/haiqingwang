@@ -180,6 +180,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const enlargedImage = document.createElement("img");
   enlargedImage.className = "lightbox-image";
 
+  const caption = document.createElement("div");
+  caption.className = "lightbox-caption";
+
+  const figure = document.createElement("div");
+  figure.className = "lightbox-figure";
+
+  figure.appendChild(enlargedImage);
+  figure.appendChild(caption);
+
   const controls = document.createElement("div");
   controls.className = "lightbox-controls";
 
@@ -201,17 +210,30 @@ document.addEventListener("DOMContentLoaded", () => {
   controls.appendChild(previousButton);
   controls.appendChild(nextButton);
 
-  lightbox.appendChild(enlargedImage);
+  lightbox.appendChild(figure);
   lightbox.appendChild(controls);
   lightbox.appendChild(closeButton);
 
   document.body.appendChild(lightbox);
+
+
+  /* ---------- SHOW IMAGE AND CAPTION ---------- */
 
   function showImage(index) {
     currentIndex = index;
 
     enlargedImage.src = images[currentIndex].src;
     enlargedImage.alt = images[currentIndex].alt || "";
+
+    const originalCaption = images[currentIndex]
+      .closest(".image-row")
+      ?.querySelector(".image-caption");
+
+    caption.innerHTML = originalCaption
+      ? originalCaption.innerHTML
+      : "";
+
+    caption.scrollTop = 0;
 
     previousButton.style.visibility =
       currentIndex === 0 ? "hidden" : "visible";
@@ -220,12 +242,18 @@ document.addEventListener("DOMContentLoaded", () => {
       currentIndex === images.length - 1 ? "hidden" : "visible";
   }
 
+
+  /* ---------- OPEN LIGHTBOX ---------- */
+
   images.forEach((image, index) => {
     image.addEventListener("click", () => {
       showImage(index);
       lightbox.classList.add("active");
     });
   });
+
+
+  /* ---------- PREVIOUS IMAGE ---------- */
 
   previousButton.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -235,6 +263,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+
+  /* ---------- NEXT IMAGE ---------- */
+
   nextButton.addEventListener("click", (event) => {
     event.stopPropagation();
 
@@ -242,6 +273,9 @@ document.addEventListener("DOMContentLoaded", () => {
       showImage(currentIndex + 1);
     }
   });
+
+
+  /* ---------- CLOSE LIGHTBOX ---------- */
 
   function closeLightbox() {
     lightbox.classList.remove("active");
@@ -257,6 +291,9 @@ document.addEventListener("DOMContentLoaded", () => {
       closeLightbox();
     }
   });
+
+
+  /* ---------- KEYBOARD NAVIGATION ---------- */
 
   document.addEventListener("keydown", (event) => {
     if (!lightbox.classList.contains("active")) return;
